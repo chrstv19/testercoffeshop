@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIVERSA Coffee - The Art of Modern Brewing</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config untuk Warna Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fcfaf8',
+                            100: '#f5eee6',
+                            200: '#e6d5c1',
+                            300: '#d4b89c',
+                            400: '#c29b77',
+                            500: '#b07f55',
+                            600: '#946440',
+                            700: '#754b33',
+                            800: '#5c3d2c',
+                            900: '#2c1e16',
+                            950: '#0a0705', // Ultra dark for luxurious background
+                        },
+                        accent: {
+                            DEFAULT: '#D4AF37', // Gold
+                            light: '#F3E5AB',
+                            dark: '#AA8C2C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    letterSpacing: {
+                        'ultrawide': '0.35em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Grain Texture */
+        body {
+            background-color: #0a0705;
+            position: relative;
+        }
+        
+        /* Cinematic Noise Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Preloader Animation */
+        @keyframes loadingBar {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        .animate-loading {
+            animation: loadingBar 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Cursor (Only on Desktop) */
+        @media (hover: hover) and (pointer: fine) {
+            body { cursor: none; }
+            a, button, input, .cursor-pointer { cursor: none; }
+            
+            #custom-cursor {
+                position: fixed;
+                top: 0; left: 0;
+                width: 8px; height: 8px;
+                background-color: #D4AF37;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 10000;
+                transform: translate(-50%, -50%);
+                transition: width 0.3s, height 0.3s, background-color 0.3s, mix-blend-mode 0.3s;
+                mix-blend-mode: exclusion;
+            }
+            
+            #custom-cursor.hover-effect {
+                width: 40px; height: 40px;
+                background-color: rgba(212, 175, 55, 0.2);
+                border: 1px solid rgba(212, 175, 55, 0.5);
+                backdrop-filter: blur(2px);
+                mix-blend-mode: normal;
+            }
+        }
+
+        /* Hero Animations */
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 2.5s cubic-bezier(0.4, 0, 0.2, 1), transform 12s linear;
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.15);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+        }
+        .hero-overlay {
+            background: linear-gradient(180deg, rgba(10, 7, 5, 0.2) 0%, rgba(10, 7, 5, 0.8) 50%, rgba(10, 7, 5, 1) 100%);
+            position: absolute;
+            inset: 0;
+            z-index: 15;
+        }
+
+        /* Magnetic Button Base */
+        .magnetic-wrap {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Luxurious Card Physics */
+        .menu-item {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transform-origin: center bottom;
+        }
+        .menu-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(212, 175, 55, 0.15);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .menu-item.selected {
+            border-color: #D4AF37;
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.08), rgba(10, 7, 5, 0));
+            box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.05), 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Tab Navigation Indicator */
+        .tab-btn {
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #D4AF37;
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .tab-btn.active::after {
+            opacity: 1;
+            width: 24px;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+        .tab-btn.active {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scroll Reveal Advanced */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) scale(0.98);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Utilities */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .glass-panel-heavy {
+            background: rgba(10, 7, 5, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Elegant Fade In Keyframes */
+        @keyframes subtleFade { 
+            0% { opacity: 0; transform: translateY(20px); filter: blur(5px); } 
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); } 
+        }
+        .animate-subtle { animation: subtleFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        /* Glowing Text Effect */
+        .text-glow {
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body class="text-coffee-50 font-sans antialiased relative overflow-x-hidden selection:bg-accent selection:text-coffee-950">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[99999] bg-[#050302] flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out">
+        <div class="text-center">
+            <h1 class="font-serif text-2xl md:text-4xl font-bold tracking-[0.4em] text-white/50 animate-pulse mb-6">TRIVERSA<span class="text-accent">.</span></h1>
+            <div class="w-48 h-[1px] bg-white/10 mx-auto overflow-hidden relative">
+                <div class="absolute top-0 left-0 h-full bg-accent animate-loading"></div>
+            </div>
+            <p class="mt-4 text-[8px] tracking-[0.3em] uppercase text-white/30">Preparing Your Experience</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="hidden md:block"></div>
+
+    <!-- Navbar (Ultra Minimal) -->
+    <nav class="fixed w-full z-50 transition-all duration-700 bg-transparent text-white border-b border-transparent" id="navbar">
+        <div class="max-w-[95rem] mx-auto px-6 sm:px-12">
+            <!-- ID ditambahkan ke container internal untuk mencegah error classList -->
+            <div id="navbar-inner" class="flex justify-between items-center h-28 transition-all duration-500">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center group cursor-pointer">
+                    <a href="#" class="font-serif text-2xl md:text-3xl font-bold tracking-[0.3em] text-white group-hover:text-accent transition-colors duration-500">
+                        TRIVERSA<span class="text-accent group-hover:text-white transition-colors duration-500">.</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-12 items-center">
+                    <a href="#beranda" class="hover:text-accent transition-all duration-300 text-[10px] font-medium tracking-[0.25em] uppercase hover:-translate-y-1 block nav-link">Beranda</a>
+                    <a href="#filosofi" class="hover:text-accent transition-all duration-300 text-[10px] font-medium tracking-[0.25em] uppercase hover:-translate-y-1 block nav-link">Filosofi</a>
+                    <a href="#menu" class="hover:text-accent transition-all duration-300 text-[10px] font-medium tracking-[0.25em] uppercase text-accent hover:-translate-y-1 block relative nav-link">
+                        Katalog
+                        <span class="absolute -bottom-2 left-1/2 w-1 h-1 bg-accent rounded-full transform -translate-x-1/2"></span>
+                    </a>
+                    <a href="#fasilitas" class="hover:text-accent transition-all duration-300 text-[10px] font-medium tracking-[0.25em] uppercase hover:-translate-y-1 block nav-link">Fasilitas</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-accent focus:outline-none transition-transform duration-500 hover:rotate-90">
+                        <i data-lucide="menu" class="w-8 h-8 stroke-[1.5]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden hidden glass-panel-heavy absolute w-full transition-all duration-500 border-b border-white/10 origin-top">
+            <div class="px-8 pt-6 pb-12 space-y-6">
+                <a href="#beranda" class="block py-4 text-xs tracking-[0.3em] uppercase font-light hover:text-accent border-b border-white/5 mobile-link text-center">Beranda</a>
+                <a href="#filosofi" class="block py-4 text-xs tracking-[0.3em] uppercase font-light hover:text-accent border-b border-white/5 mobile-link text-center">Filosofi & Kopi</a>
+                <a href="#menu" class="block py-4 text-xs tracking-[0.3em] uppercase font-light text-accent border-b border-white/5 mobile-link text-center">Katalog Menu</a>
+                <a href="#fasilitas" class="block py-4 text-xs tracking-[0.3em] uppercase font-light hover:text-accent mobile-link text-center">Fasilitas & Lokasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Editorial Layout) -->
+    <section id="beranda" class="relative h-screen flex items-center justify-center overflow-hidden bg-[#050302]">
+        <div id="hero-slider" class="absolute inset-0 z-0">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071&auto=format&fit=crop');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop');"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974&auto=format&fit=crop');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="relative z-20 w-full max-w-[100rem] mx-auto px-6 lg:px-12 pt-20 flex flex-col justify-center items-center md:items-start h-full reveal">
+            <!-- Decorative Element -->
+            <div class="hidden md:block absolute left-12 top-1/2 transform -translate-y-1/2 -rotate-90 origin-left">
+                <span class="text-accent/50 tracking-[0.5em] text-[10px] font-medium uppercase uppercase">Chapter 01 — The Beginning</span>
+            </div>
+
+            <div class="text-center md:text-left md:pl-24 max-w-5xl">
+                <div class="flex items-center justify-center md:justify-start space-x-6 mb-8">
+                    <div class="h-[1px] w-12 bg-accent"></div>
+                    <span class="text-accent tracking-[0.4em] text-[9px] font-semibold uppercase">Est. 2024 / Ternate</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl sm:text-7xl lg:text-[8rem] text-white font-bold mb-6 leading-[1.05] tracking-tight text-glow">
+                    Modern <br/> <span class="text-accent italic font-light pr-4">Gastronomy</span>
+                </h1>
+                
+                <p class="text-coffee-100/60 text-sm md:text-lg mb-14 max-w-xl font-light tracking-[0.1em] leading-loose md:leading-[2.2]">
+                    Simfoni mahakarya rasa dalam arsitektur ruang yang meditatif. Sebuah standar baru untuk pengalaman menikmati kopi di kelas dunia.
+                </p>
+                
+                <div class="flex justify-center md:justify-start">
+                    <div class="magnetic-wrap">
+                        <a href="#menu" class="group relative overflow-hidden flex items-center space-x-6 px-10 py-5 bg-transparent border border-white/20 text-white hover:border-accent transition-all duration-700 rounded-none text-[10px] font-medium tracking-[0.3em] uppercase">
+                            <span class="relative z-10 group-hover:text-black transition-colors duration-500">Eksplorasi Katalog</span>
+                            <div class="absolute inset-0 bg-accent transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                            <i data-lucide="arrow-right" class="w-4 h-4 relative z-10 group-hover:text-black group-hover:translate-x-2 transition-all duration-500"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Premium Scroll Indicator -->
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center">
+            <span class="text-white/30 text-[8px] tracking-[0.4em] uppercase mb-4 rotate-90 origin-bottom transform translate-y-6">Scroll</span>
+            <div class="w-[1px] h-16 bg-white/10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-accent animate-[scrollDown_2s_ease-in-out_infinite]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy & Coffee Beans Section -->
+    <section id="filosofi" class="py-40 bg-[#0a0705] relative overflow-hidden">
+        <!-- Abstract Luxurious Light Leaks -->
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[150px] pointer-events-none mix-blend-screen"></div>
+        <div class="absolute bottom-20 left-10 w-[400px] h-[400px] bg-amber-900/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+
+        <div class="max-w-[85rem] mx-auto px-6 sm:px-12 relative z-10">
+            <!-- Story & Vision (Asymmetrical Layout) -->
+            <div class="flex flex-col lg:flex-row gap-20 items-center mb-40">
+                <div class="w-full lg:w-5/12 reveal relative">
+                    <div class="absolute -inset-6 border border-white/5 bg-white/[0.01] transform -skew-y-3 z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?q=80&w=1974&auto=format&fit=crop" alt="Triversa Space" class="w-full h-[700px] object-cover relative z-10 filter grayscale-[20%] contrast-125 brightness-90 hover:grayscale-0 transition-all duration-1000 shadow-2xl">
+                    <!-- Deco Image Overlay -->
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop" alt="Details" class="absolute -bottom-10 -right-10 w-48 h-64 object-cover z-20 border-4 border-[#0a0705] shadow-2xl hidden md:block filter brightness-75 hover:brightness-100 transition-all duration-700">
+                </div>
+
+                <div class="w-full lg:w-7/12 lg:pl-16 reveal">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <span class="w-8 h-[1px] bg-accent"></span>
+                        <span class="text-accent tracking-[0.3em] text-[9px] font-semibold uppercase">Manifesto Triversa</span>
+                    </div>
+                    
+                    <h2 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-10 text-white leading-[1.1]">
+                        Mendefinisikan <br/> <span class="text-accent italic font-light">Eksklusivitas.</span>
+                    </h2>
+                    
+                    <div class="space-y-8 text-coffee-100/50 font-light text-sm leading-[2.2] tracking-wide text-justify">
+                        <p class="text-white/80 text-base md:text-lg italic font-serif">
+                            "Kemewahan tertinggi tidak terletak pada harga, melainkan pada ketelitian tanpa kompromi pada detail terkecil."
+                        </p>
+                        <p>
+                            Dilahirkan dari visi seorang <span class="text-white font-medium tracking-wider">Founder Anonim</span> yang mengabdikan hidupnya pada seni gastronomi dan arsitektur rasa. TRIVERSA dibangun bukan sebagai kedai komersial, melainkan sebuah institusi privat yang merayakan kualitas biji kopi Nusantara di panggung dunia.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-8 border-t border-white/10 mt-8">
+                            <div>
+                                <h3 class="text-white tracking-[0.2em] text-[10px] uppercase font-bold mb-4">Visi Institusi</h3>
+                                <p class="text-xs leading-[2] text-white/40">Menjadi pionir inovasi ruang kreatif kelas dunia yang mengangkat derajat gastronomi lokal ke standar internasional tertinggi.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-white tracking-[0.2em] text-[10px] uppercase font-bold mb-4">Misi Pelayanan</h3>
+                                <p class="text-xs leading-[2] text-white/40">Menghadirkan harmoni sempurna antara estetika ruang avant-garde, presisi penyeduhan artisan, dan *hospitality* VVIP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Beans (Minimalist Details) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center flex-col-reverse lg:flex-row mt-40">
+                <div class="lg:col-span-5 reveal lg:order-1 order-2">
+                    <span class="text-accent tracking-[0.3em] text-[9px] font-semibold uppercase mb-6 block">Material Premium</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-10 text-white leading-tight">Kurasi Biji <br/><span class="italic font-light text-accent">Grade Specialty</span></h2>
+                    
+                    <div class="space-y-10">
+                        <div class="relative pl-8 border-l border-white/10 group hover:border-accent transition-colors duration-500">
+                            <div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-white/20 group-hover:bg-accent transition-colors duration-500"></div>
+                            <h4 class="text-white font-serif text-xl mb-3 tracking-wide">Signature House Blend</h4>
+                            <p class="text-xs text-white/40 leading-[2] tracking-wide font-light">Rasio emas <span class="text-accent">70% Arabica Gayo</span> dan <span class="text-accent">30% Robusta Dampit</span>. Dirancang khusus oleh Head Roaster kami untuk menciptakan *body* yang tebal dengan lapisan *notes* cokelat pekat dan rempah halus, sempurna untuk seni *milk-based coffee*.</p>
+                        </div>
+                        
+                        <div class="relative pl-8 border-l border-white/10 group hover:border-accent transition-colors duration-500">
+                            <div class="absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-white/20 group-hover:bg-accent transition-colors duration-500"></div>
+                            <h4 class="text-white font-serif text-xl mb-3 tracking-wide">Single Origin Exclusives</h4>
+                            <p class="text-xs text-white/40 leading-[2] tracking-wide font-light">Rotasi bulanan biji kopi langka dari *micro-lot* Kintamani dan Toraja Sapan. Diekstraksi eksklusif melalui metode *Manual Brew* untuk menghasilkan kejernihan rasa (*clarity*) tropis dan *aftertaste* yang elegan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 reveal lg:order-2 order-1 lg:pl-12">
+                    <img src="https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?q=80&w=2070&auto=format&fit=crop" alt="Coffee Details" class="w-full h-[500px] object-cover filter contrast-125 brightness-75 hover:brightness-100 transition-all duration-1000 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Digital Concierge) -->
+    <section id="menu" class="py-40 bg-[#070503] relative min-h-screen">
+        <div class="max-w-[95rem] mx-auto px-6 sm:px-12 relative z-10">
+            <div class="flex flex-col items-center justify-center mb-16 reveal text-center">
+                <span class="text-accent tracking-[0.4em] text-[9px] font-semibold uppercase mb-6 block">Sistem Pemesanan Privat</span>
+                <h2 class="font-serif text-5xl md:text-7xl font-bold text-white mb-8">Katalog <span class="italic font-light text-accent">Sajian</span></h2>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-accent to-transparent mx-auto mb-10"></div>
+                <p class="text-white/40 max-w-xl mx-auto text-xs font-light tracking-widest leading-[2]">Ketuk mahakarya visual di bawah. Sistem *digital concierge* kami akan menyiapkannya langsung ke meja Anda.</p>
+            </div>
+
+            <!-- Tab Navigation & Live Search -->
+            <div class="flex flex-col items-center mb-16 reveal">
+                <!-- Search Input -->
+                <div class="relative w-full max-w-sm group mb-10">
+                    <i data-lucide="search" class="absolute left-0 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/30 group-focus-within:text-accent transition-colors"></i>
+                    <input type="text" id="menu-search" placeholder="Cari sajian (mis: Latte, Truffle...)" class="w-full bg-transparent border-b border-white/20 pl-8 py-3 text-[10px] uppercase tracking-widest text-white focus:outline-none focus:border-accent transition-colors font-light placeholder-white/20">
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 md:gap-14 border-b border-white/5 pb-4 w-full max-w-4xl">
+                    <button onclick="switchTab('coffee')" id="tab-coffee" class="tab-btn active text-[10px] md:text-xs font-medium tracking-[0.25em] uppercase text-white hover:text-accent pb-4">Artisan Coffee</button>
+                    <button onclick="switchTab('nonCoffee')" id="tab-nonCoffee" class="tab-btn text-[10px] md:text-xs font-medium tracking-[0.25em] uppercase text-white/30 hover:text-accent pb-4">Mixology Tea & Non-Coffee</button>
+                    <button onclick="switchTab('food')" id="tab-food" class="tab-btn text-[10px] md:text-xs font-medium tracking-[0.25em] uppercase text-white/30 hover:text-accent pb-4">Gastronomi Utama</button>
+                    <button onclick="switchTab('dessert')" id="tab-dessert" class="tab-btn text-[10px] md:text-xs font-medium tracking-[0.25em] uppercase text-white/30 hover:text-accent pb-4">Pâtisserie & Dessert</button>
+                </div>
+            </div>
+
+            <!-- Grid Container Dynamic -->
+            <div id="menu-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8 min-h-[400px]">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+            
+            <!-- Empty State for Search -->
+            <div id="empty-search" class="hidden flex-col items-center justify-center py-20 opacity-0 transition-opacity duration-500">
+                <i data-lucide="file-question" class="w-12 h-12 text-white/20 mb-4 stroke-[1]"></i>
+                <p class="text-white/40 text-xs tracking-widest uppercase">Sajian tidak ditemukan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities & Contact Section -->
+    <section id="fasilitas" class="py-40 bg-[#0a0705] relative overflow-hidden">
+        <div class="max-w-[85rem] mx-auto px-6 sm:px-12 relative z-10 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <!-- Info Contact -->
+                <div>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <span class="w-8 h-[1px] bg-accent"></span>
+                        <span class="text-accent tracking-[0.3em] text-[9px] font-semibold uppercase">Layanan Eksklusif</span>
+                    </div>
+                    <h2 class="font-serif text-5xl md:text-6xl font-bold mb-16 text-white leading-tight">Fasilitas & <br/><span class="text-accent italic font-light">Reservasi Privat</span></h2>
+                    
+                    <div class="space-y-12 mb-16 border-l border-white/5 pl-8 relative">
+                        <!-- Decorative line dot -->
+                        <div class="absolute -left-[3px] top-2 w-[5px] h-[5px] bg-accent rounded-full"></div>
+                        <div class="absolute -left-[3px] bottom-6 w-[5px] h-[5px] bg-white/20 rounded-full"></div>
+
+                        <div class="group">
+                            <h4 class="font-serif text-2xl text-white mb-2 tracking-wide group-hover:text-accent transition-colors">Distrik TRIVERSA</h4>
+                            <p class="text-white/40 text-xs font-light leading-[2] tracking-wider uppercase">Jl. Pahlawan Revolusi No. 45<br>Distrik Bisnis VVIP, Kota Ternate</p>
+                        </div>
+                        
+                        <div class="group">
+                            <h4 class="font-serif text-2xl text-white mb-2 tracking-wide group-hover:text-accent transition-colors">Waktu Operasional</h4>
+                            <p class="text-white/40 text-xs font-light leading-[2] tracking-wider uppercase">Senin — Minggu<br>08:00 — 23:00 WIT</p>
+                        </div>
+                    </div>
+
+                    <!-- Tools WiFi Card (Ultra Premium Glass) -->
+                    <div class="p-8 glass-panel-heavy relative overflow-hidden group hover:border-accent/30 transition-all duration-700 rounded-sm">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-[60px] group-hover:bg-accent/10 transition-colors duration-1000"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div>
+                                <h4 class="text-white font-serif text-2xl mb-6 flex items-center">
+                                    <i data-lucide="wifi" class="w-6 h-6 text-accent mr-4 stroke-[1.5]"></i> Akses Jaringan Privat
+                                </h4>
+                                <div class="grid grid-cols-2 gap-8">
+                                    <div>
+                                        <p class="text-[9px] text-white/30 mb-2 tracking-[0.2em] uppercase font-bold">Network (SSID)</p>
+                                        <p class="text-white font-mono text-sm tracking-widest">TRIVERSA_VIP</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] text-white/30 mb-2 tracking-[0.2em] uppercase font-bold">Passcode</p>
+                                        <p class="text-accent font-mono text-sm tracking-[0.2em]">triversa2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex items-center justify-center w-24 h-24 border border-white/10 rounded-sm bg-black/50 backdrop-blur-sm group-hover:border-accent/50 transition-colors">
+                                <i data-lucide="qr-code" class="w-10 h-10 text-white/30 group-hover:text-accent transition-colors"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map / Ambience Area -->
+                <div class="h-[600px] w-full bg-[#050302] overflow-hidden relative group">
+                    <!-- Overlay Frame -->
+                    <div class="absolute inset-4 border border-white/10 z-20 pointer-events-none transition-all duration-700 group-hover:inset-2 group-hover:border-accent/30"></div>
+                    
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15956.883712613917!2d127.3756!3d0.7937!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNDcnMzcuMyJOIDEyN8KwMjInMzIuMiJF!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0; filter: invert(100%) hue-rotate(180deg) grayscale(100%) contrast(120%);" allowfullscreen="" loading="lazy" class="opacity-60 group-hover:opacity-100 transition-opacity duration-1000 relative z-10"></iframe>
+                    
+                    <!-- Gradient Cover -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0705] to-transparent z-10 pointer-events-none h-32 bottom-0 top-auto"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050302] text-white/30 pt-20 pb-10 border-t border-white/5 relative z-10">
+        <div class="max-w-[95rem] mx-auto px-6 sm:px-12 flex flex-col items-center text-center">
+            <a href="#" class="font-serif text-3xl font-bold tracking-[0.4em] text-white block mb-6 hover:text-accent transition-colors">TRIVERSA<span class="text-accent">.</span></a>
+            
+            <div class="flex space-x-8 mb-12">
+                <a href="#" class="hover:text-accent hover:-translate-y-1 transition-all duration-300"><i data-lucide="instagram" class="w-5 h-5 stroke-[1.5]"></i></a>
+                <a href="#" class="hover:text-accent hover:-translate-y-1 transition-all duration-300"><i data-lucide="twitter" class="w-5 h-5 stroke-[1.5]"></i></a>
+                <a href="#" class="hover:text-accent hover:-translate-y-1 transition-all duration-300"><i data-lucide="mail" class="w-5 h-5 stroke-[1.5]"></i></a>
+            </div>
+
+            <div class="w-full h-[1px] bg-white/5 mb-8"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center w-full text-[9px] tracking-[0.3em] uppercase font-light">
+                <p class="mb-4 md:mb-0">&copy; 2026 TRIVERSA INSTITUTION. ALL RIGHTS RESERVED.</p>
+                <p class="text-accent">ENGINEERED BY WORLD-CLASS ARCHITECTS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Cart Button (Right Side, Minimalist) -->
+    <div id="floating-cart" class="fixed bottom-10 right-10 glass-panel-heavy border border-white/10 text-white pl-6 pr-2 py-2 rounded-full z-40 flex items-center space-x-6 cursor-pointer hover:border-accent transition-all duration-500 hidden group" onclick="openCheckoutModal()">
+        <div class="flex flex-col text-right">
+            <span class="text-[8px] tracking-[0.3em] uppercase text-white/40 mb-1">Tagihan</span>
+            <span id="cart-total-btn" class="font-serif font-bold text-sm text-accent tracking-wider group-hover:text-white transition-colors">Rp 0</span>
+        </div>
+        <div class="relative flex items-center justify-center w-12 h-12 bg-white/5 rounded-full group-hover:bg-accent transition-all duration-500">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-white group-hover:text-black transition-colors stroke-[1.5]"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-accent text-black text-[9px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg border-2 border-[#0a0705]">0</span>
+        </div>
+    </div>
+
+    <!-- Checkout Modal / Payment System (Ultra Premium Form) -->
+    <div id="checkout-modal" class="fixed inset-0 z-[100] bg-[#050302]/95 backdrop-blur-3xl hidden flex items-center justify-center p-4 md:p-10 opacity-0 transition-opacity duration-700">
+        <div class="bg-transparent border border-white/10 w-full max-w-4xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[90vh] transform scale-95 transition-transform duration-700 shadow-[0_0_100px_rgba(212,175,55,0.05)]" id="checkout-box">
+            
+            <!-- Left Side: Order Summary -->
+            <div class="w-full md:w-5/12 bg-black/40 p-8 md:p-12 border-r border-white/5 flex flex-col">
+                <div class="mb-10 flex justify-between items-center">
+                    <div>
+                        <span class="text-[9px] tracking-[0.4em] uppercase text-accent mb-2 block">TRIVERSA Concierge</span>
+                        <h3 class="font-serif text-3xl font-bold text-white tracking-wide">Rangkuman</h3>
+                    </div>
+                    <!-- Close Button for Mobile mainly -->
+                    <button onclick="closeCheckoutModal()" class="md:hidden text-white/30 hover:text-accent"><i data-lucide="x" class="w-6 h-6"></i></button>
+                </div>
+                
+                <div id="order-list" class="flex-1 overflow-y-auto no-scrollbar space-y-6 mb-8 pr-2">
+                    <!-- Dinamis -->
+                </div>
+                
+                <div class="pt-8 border-t border-white/10">
+                    <span class="text-[9px] tracking-[0.3em] uppercase text-white/40 block mb-2">Total Investasi Rasa</span>
+                    <span id="modal-total-price" class="font-serif font-bold text-4xl text-accent">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Details & Payment -->
+            <div class="w-full md:w-7/12 bg-[#0a0705] p-8 md:p-12 flex flex-col justify-between relative">
+                <!-- Close Button Desktop -->
+                <button onclick="closeCheckoutModal()" class="hidden md:block absolute top-8 right-8 text-white/30 hover:text-accent transition-colors"><i data-lucide="x" class="w-6 h-6"></i></button>
+
+                <div class="space-y-10 mt-4 md:mt-0">
+                    <!-- Inputs -->
+                    <div class="space-y-8">
+                        <div class="relative">
+                            <input type="text" id="order-name" class="peer w-full bg-transparent border-b border-white/20 px-0 py-3 text-white focus:outline-none focus:border-accent text-sm font-light transition-colors placeholder-transparent" placeholder="Nama" required>
+                            <label class="absolute left-0 -top-3.5 text-[9px] tracking-[0.2em] uppercase text-white/40 transition-all peer-placeholder-shown:text-xs peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-[9px] peer-focus:text-accent cursor-text">Identitas / Nomor Meja VVIP</label>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="order-notes" class="peer w-full bg-transparent border-b border-white/20 px-0 py-3 text-white focus:outline-none focus:border-accent text-sm font-light transition-colors placeholder-transparent" placeholder="Catatan">
+                            <label class="absolute left-0 -top-3.5 text-[9px] tracking-[0.2em] uppercase text-white/40 transition-all peer-placeholder-shown:text-xs peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-[9px] peer-focus:text-accent cursor-text">Instruksi Khusus untuk Chef (Opsional)</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Methods -->
+                    <div>
+                        <label class="block text-[9px] font-semibold tracking-[0.3em] uppercase text-white/50 mb-5">Metode Transaksi Digital</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="payment" value="QRIS" class="peer sr-only" checked>
+                                <div class="text-center py-5 border border-white/10 bg-white/[0.02] peer-checked:border-accent peer-checked:bg-accent/10 transition-all text-xs font-light tracking-widest text-white/60 peer-checked:text-accent hover:border-white/30">QRIS / E-Wallet</div>
+                            </label>
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="payment" value="Debit/Credit" class="peer sr-only">
+                                <div class="text-center py-5 border border-white/10 bg-white/[0.02] peer-checked:border-accent peer-checked:bg-accent/10 transition-all text-xs font-light tracking-widest text-white/60 peer-checked:text-accent hover:border-white/30">Black Card</div>
+                            </label>
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="payment" value="Cash (di Kasir)" class="peer sr-only">
+                                <div class="text-center py-5 border border-white/10 bg-white/[0.02] peer-checked:border-accent peer-checked:bg-accent/10 transition-all text-xs font-light tracking-widest text-white/60 peer-checked:text-accent hover:border-white/30">Pay at Concierge</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex space-x-4">
+                    <button onclick="closeCheckoutModal()" class="w-1/3 border border-white/10 text-white/50 text-[10px] tracking-[0.2em] uppercase py-5 hover:bg-white/5 hover:text-white transition-all">Batal</button>
+                    <button id="submit-btn" onclick="submitOrder()" class="w-2/3 bg-white text-black font-semibold tracking-[0.2em] uppercase py-5 hover:bg-accent transition-all flex justify-center items-center text-[10px]">
+                        <span>Otorisasi & Pesan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Alert -->
+    <div id="success-alert" class="fixed top-0 left-0 w-full h-1 bg-accent transform -translate-x-full z-[200] transition-transform duration-[3000ms] ease-linear hidden"></div>
+    <div id="success-message" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#050302]/95 backdrop-blur-xl border border-accent/20 text-white p-12 text-center shadow-[0_0_100px_rgba(212,175,55,0.1)] z-[201] opacity-0 pointer-events-none transition-opacity duration-1000">
+        <i data-lucide="check" class="w-12 h-12 text-accent mx-auto mb-6 stroke-[1]"></i>
+        <h4 class="font-serif text-3xl font-bold mb-4 tracking-wide text-white">Transaksi <span class="text-accent italic">Berhasil</span></h4>
+        <p class="text-xs font-light text-white/50 tracking-widest uppercase leading-[2]">Pesanan Anda telah dikonfirmasi<br>dan sedang disiapkan oleh Head Barista kami.</p>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Remove Preloader (dengan pengecekan readyState untuk environment Canvas)
+        let preloaderRemoved = false;
+        function removePreloader() {
+            if (preloaderRemoved) return;
+            preloaderRemoved = true;
+            const preloader = document.getElementById('preloader');
+            if(preloader) {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 1000);
+                }, 1500); // 1.5 detik loading buatan
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            removePreloader();
+        } else {
+            window.addEventListener('load', removePreloader);
+            // Fallback: hapus preloader maksimal setelah 5 detik jika ada asset yang tersendat
+            setTimeout(removePreloader, 5000);
+        }
+
+        lucide.createIcons();
+
+        // Custom Cursor Logic
+        const cursor = document.getElementById('custom-cursor');
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            const interactiveElements = document.querySelectorAll('a, button, .cursor-pointer, input, label');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover-effect'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover-effect'));
+            });
+        }
+
+        // Magnetic Button Logic
+        const magneticElements = document.querySelectorAll('.magnetic-wrap');
+        magneticElements.forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                el.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = `translate(0px, 0px)`;
+            });
+        });
+
+        // Advanced Scroll Reveal
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+        const revealObserver = new IntersectionObserver(revealCallback, { threshold: 0.1, rootMargin: "0px 0px -100px 0px" });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Navbar Logic (Fixed Optional Chaining Bug via ID)
+        const navbar = document.getElementById('navbar');
+        const navbarInner = document.getElementById('navbar-inner');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('glass-panel-heavy', 'border-white/10');
+                navbar.classList.remove('bg-transparent', 'border-transparent');
+                if(navbarInner) navbarInner.classList.replace('h-28', 'h-20');
+            } else {
+                navbar.classList.remove('glass-panel-heavy', 'border-white/10');
+                navbar.classList.add('bg-transparent', 'border-transparent');
+                if(navbarInner) navbarInner.classList.replace('h-20', 'h-28');
+            }
+        });
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            const iconName = menu.classList.contains('hidden') ? 'menu' : 'x';
+            btn.innerHTML = `<i data-lucide="${iconName}" class="w-8 h-8 stroke-[1.5]"></i>`;
+            lucide.createIcons();
+        });
+
+        // Auto close mobile menu on click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                btn.innerHTML = `<i data-lucide="menu" class="w-8 h-8 stroke-[1.5]"></i>`;
+                lucide.createIcons();
+            });
+        });
+
+        // Hero Slider
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 7000);
+
+        // --- DATABASE MENU ---
+        const menuData = {
+            coffee: [
+                { id: 'c1', name: 'Signature Latte', price: 45000, desc: 'House blend espresso, susu segar, sirup rahasia.', img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80' },
+                { id: 'c2', name: 'Manual Brew V60', price: 40000, desc: 'Single origin Arabica, profil rasa clean & fruity.', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80' },
+                { id: 'c3', name: 'Classic Americano', price: 35000, desc: 'Double shot espresso murni dengan air panas/es.', img: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?w=500&q=80' },
+                { id: 'c4', name: 'Caramel Macchiato', price: 48000, desc: 'Espresso, vanilla, susu, saus karamel premium.', img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80' },
+                { id: 'c5', name: 'Cappuccino', price: 42000, desc: 'Keseimbangan espresso, steamed milk, dan foam tebal.', img: 'https://images.unsplash.com/photo-1534047644158-b11a91e3e7bd?w=500&q=80' },
+                { id: 'c6', name: 'Flat White', price: 42000, desc: 'Microfoam lembut dengan dominasi rasa espresso.', img: 'https://images.unsplash.com/photo-1579992357154-faf4bde1f58e?w=500&q=80' },
+                { id: 'c7', name: 'Espresso Ristretto', price: 30000, desc: 'Ekstraksi kopi pekat murni untuk pecinta kopi kuat.', img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0fd4b?w=500&q=80' },
+                { id: 'c8', name: 'Mocha Latte', price: 48000, desc: 'Paduan espresso, cokelat hitam Belgia, dan susu.', img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=500&q=80' },
+                { id: 'c9', name: 'Hazelnut Latte', price: 45000, desc: 'Kopi susu dengan aroma dan rasa kacang hazelnut.', img: 'https://images.unsplash.com/photo-1461023058943-0720ce079e00?w=500&q=80' },
+                { id: 'c10', name: 'Classic Affogato', price: 50000, desc: 'Satu scoop es krim vanilla dituang espresso panas.', img: 'https://images.unsplash.com/photo-1588611197483-379e46a78440?w=500&q=80' }
+            ],
+            nonCoffee: [
+                { id: 'nc1', name: 'Sunset Twilight', price: 48000, desc: 'Mocktail segar, citrus, ekstrak bunga & tonic.', img: 'https://images.unsplash.com/photo-1600056781444-55f3b64235e3?w=500&q=80' },
+                { id: 'nc2', name: 'Uji Matcha Latte', price: 50000, desc: 'Bubuk matcha premium Uji Jepang dengan susu.', img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=500&q=80' },
+                { id: 'nc3', name: 'Red Velvet Latte', price: 45000, desc: 'Minuman creamy rasa kue red velvet manis.', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80' },
+                { id: 'nc4', name: 'Taro Latte', price: 45000, desc: 'Ekstrak ubi ungu manis dipadu susu krim.', img: 'https://images.unsplash.com/photo-1515823662972-da6a290ea00a?w=500&q=80' },
+                { id: 'nc5', name: 'Lychee Blossom Tea', price: 38000, desc: 'Teh hitam segar dengan buah leci asli.', img: 'https://images.unsplash.com/photo-1558138838-ce11cbce2e2b?w=500&q=80' },
+                { id: 'nc6', name: 'Peach Iced Tea', price: 38000, desc: 'Kesegaran teh dengan potongan buah persik.', img: 'https://images.unsplash.com/photo-1504930268766-d7154d852dbb?w=500&q=80' },
+                { id: 'nc7', name: 'Belgian Chocolate', price: 45000, desc: 'Cokelat tebal Belgia, bisa panas atau dingin.', img: 'https://images.unsplash.com/photo-1542990253-a781e04c0082?w=500&q=80' },
+                { id: 'nc8', name: 'Lemon Breeze', price: 40000, desc: 'Perasan lemon segar, madu, dan soda.', img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80' },
+                { id: 'nc9', name: 'Berry Smoothies', price: 52000, desc: 'Blended strawberry, yogurt, dan susu.', img: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=500&q=80' },
+                { id: 'nc10', name: 'Earl Grey Tea', price: 35000, desc: 'Teh hitam klasik dengan aroma bergamot hangat.', img: 'https://images.unsplash.com/photo-1595981267035-7b04d8496f09?w=500&q=80' }
+            ],
+            food: [
+                { id: 'f1', name: 'Truffle Fries', price: 45000, desc: 'Kentang goreng, minyak truffle, keju parmesan.', img: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?w=500&q=80' },
+                { id: 'f2', name: 'Spaghetti Carbonara', price: 75000, desc: 'Pasta creamy dengan smoked beef & keju.', img: 'https://images.unsplash.com/photo-1612874683156-e2a275464161?w=500&q=80' },
+                { id: 'f3', name: 'Aglio Olio Prawn', price: 80000, desc: 'Pasta bawang putih pedas dengan udang segar.', img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500&q=80' },
+                { id: 'f4', name: 'Signature Beef Burger', price: 85000, desc: 'Patty sapi premium, keju lumer, saus BBQ.', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80' },
+                { id: 'f5', name: 'Chicken Cordon Bleu', price: 80000, desc: 'Dada ayam isi daging asap & keju mozarella.', img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500&q=80' },
+                { id: 'f6', name: 'Nasi Goreng TRIVERSA', price: 65000, desc: 'Nasi goreng rempah dengan ayam dan telur mata sapi.', img: 'https://images.unsplash.com/photo-1603133872878-684f681bf2ae?w=500&q=80' },
+                { id: 'f7', name: 'Fish & Chips', price: 70000, desc: 'Ikan dory goreng tepung renyah & saus tar-tar.', img: 'https://images.unsplash.com/photo-1599321955726-af0d30b201a0?w=500&q=80' },
+                { id: 'f8', name: 'Beef Rice Bowl', price: 75000, desc: 'Nasi hangat dengan irisan sapi bumbu teriyaki.', img: 'https://images.unsplash.com/photo-1550250009-222a7f0525c3?w=500&q=80' },
+                { id: 'f9', name: 'Chicken Katsu Curry', price: 68000, desc: 'Ayam katsu renyah dengan saus kari Jepang.', img: 'https://images.unsplash.com/photo-1604503468364-55866bcf8191?w=500&q=80' },
+                { id: 'f10', name: 'Club Sandwich', price: 65000, desc: 'Roti lapis ayam, telur, selada, dan kentang.', img: 'https://images.unsplash.com/photo-1550547660-d1548cb077da?w=500&q=80' },
+                { id: 'f11', name: 'Classic Caesar Salad', price: 55000, desc: 'Sayur segar, ayam panggang, crouton, saus caesar.', img: 'https://images.unsplash.com/photo-1550304943-4f24f54cb806?w=500&q=80' },
+                { id: 'f12', name: 'Crispy Wings', price: 50000, desc: 'Sayap ayam goreng renyah bumbu rahasia.', img: 'https://images.unsplash.com/photo-1524114669145-2baf00fdb291?w=500&q=80' },
+                { id: 'f13', name: 'Cheese Nachos', price: 55000, desc: 'Keripik jagung panggang dengan saus keju jalapeno.', img: 'https://images.unsplash.com/photo-1513456852971-a5d064f2b18c?w=500&q=80' },
+                { id: 'f14', name: 'Cream Mushroom Soup', price: 45000, desc: 'Sup krim jamur gurih dengan roti bawang.', img: 'https://images.unsplash.com/photo-1547592166-2313936d5b0a?w=500&q=80' },
+                { id: 'f15', name: 'Calamari Rings', price: 60000, desc: 'Cumi goreng tepung renyah dengan saus mayo.', img: 'https://images.unsplash.com/photo-1600804456331-59918df7bc2e?w=500&q=80' }
+            ],
+            dessert: [
+                { id: 'd1', name: 'French Butter Croissant', price: 35000, desc: 'Pastry mentega Prancis klasik, disajikan hangat.', img: 'https://images.unsplash.com/photo-1555507036-ab1f40ce88cb?w=500&q=80' },
+                { id: 'd2', name: 'Pain au Chocolat', price: 38000, desc: 'Pastry renyah dengan isian cokelat hitam lumer.', img: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=500&q=80' },
+                { id: 'd3', name: 'Authentic Tiramisu', price: 55000, desc: 'Sponge cake rasa kopi TRIVERSA & krim mascarpone.', img: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80' },
+                { id: 'd4', name: 'NY Cheesecake', price: 60000, desc: 'Kue keju padat khas New York dengan saus berry.', img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=80' },
+                { id: 'd5', name: 'Mille Crepes', price: 55000, desc: 'Kue lapis tipis dengan krim vanilla lembut.', img: 'https://images.unsplash.com/photo-1621236035043-44280bc29329?w=500&q=80' },
+                { id: 'd6', name: 'Choco Lava Cake', price: 50000, desc: 'Kue cokelat hangat dengan isian meleleh.', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80' },
+                { id: 'd7', name: 'Red Velvet Cake', price: 55000, desc: 'Kue red velvet lembut dengan lapisan cream cheese.', img: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?w=500&q=80' },
+                { id: 'd8', name: 'Blueberry Muffin', price: 35000, desc: 'Muffin empuk dengan buah blueberry asli.', img: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=500&q=80' },
+                { id: 'd9', name: 'Choco Chip Cookies', price: 30000, desc: 'Kukis mentega besar dengan choco chip padat.', img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=500&q=80' },
+                { id: 'd10', name: 'Cinnamon Roll', price: 38000, desc: 'Roti gulung kayu manis dengan siraman gula cair.', img: 'https://images.unsplash.com/photo-1509365465974-eb6b0a6042db?w=500&q=80' },
+                { id: 'd11', name: 'Lemon Merengue Tart', price: 45000, desc: 'Pie renyah dengan isian krim lemon segar merengue.', img: 'https://images.unsplash.com/photo-1514516198581-4ba29040c5f1?w=500&q=80' },
+                { id: 'd12', name: 'Strawberry Shortcake', price: 55000, desc: 'Sponge cake ringan, krim murni & strawberry.', img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80' },
+                { id: 'd13', name: 'Macarons Set (3 pcs)', price: 65000, desc: '3 Pcs macaron Prancis aneka rasa premium.', img: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&q=80' },
+                { id: 'd14', name: 'Almond Danish', price: 40000, desc: 'Pastry lapis taburan almond panggang renyah.', img: 'https://images.unsplash.com/photo-1625940608514-46c592182283?w=500&q=80' },
+                { id: 'd15', name: 'Silk Panna Cotta', price: 48000, desc: 'Puding susu Italia sutra dengan saus karamel.', img: 'https://images.unsplash.com/photo-1488477181946-b072c72b255e?w=500&q=80' }
+            ]
+        };
+
+        // Initialize Cart with LocalStorage capability
+        let cart = JSON.parse(localStorage.getItem('triversa_cart')) || [];
+        
+        function formatRp(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+        }
+
+        // Live Search Handler
+        const searchInput = document.getElementById('menu-search');
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+            const activeTab = document.querySelector('.tab-btn.active').id.replace('tab-', '');
+            renderMenu(activeTab, keyword);
+        });
+
+        function renderMenu(category, searchKeyword = '') {
+            const container = document.getElementById('menu-container');
+            const emptyState = document.getElementById('empty-search');
+            container.innerHTML = '';
+            
+            // Filter by search keyword
+            const items = menuData[category].filter(item => 
+                item.name.toLowerCase().includes(searchKeyword) || 
+                item.desc.toLowerCase().includes(searchKeyword)
+            );
+
+            if(items.length === 0) {
+                emptyState.classList.remove('hidden');
+                setTimeout(() => emptyState.classList.replace('opacity-0', 'opacity-100'), 50);
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.replace('opacity-100', 'opacity-0');
+            }
+
+            items.forEach((item, index) => {
+                const inCart = cart.find(c => c.id === item.id);
+                const selectedClass = inCart ? 'selected' : '';
+                const iconOpacity = inCart ? 'opacity-100' : 'opacity-0';
+
+                const delay = index * 0.04;
+                const html = `
+                    <div class="menu-item p-3 md:p-4 rounded-sm cursor-pointer relative group overflow-hidden animate-subtle" style="animation-delay: ${delay}s" onclick="toggleCartItem('${item.id}', '${item.name}', ${item.price}, '${item.img}', this)">
+                        <div class="absolute top-4 right-4 ${iconOpacity} transition-opacity bg-accent text-black rounded-full p-1.5 z-10 shadow-[0_0_15px_rgba(212,175,55,0.5)] check-icon border border-[#0a0705]">
+                            <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+                        </div>
+                        <div class="h-36 md:h-52 w-full mb-6 overflow-hidden bg-[#050302] relative rounded-sm">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-700 z-10"></div>
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s] ease-out relative z-0">
+                        </div>
+                        <h4 class="font-serif font-bold text-white text-base md:text-lg mb-2 line-clamp-1 tracking-wider">${item.name}</h4>
+                        <p class="text-[10px] md:text-[11px] text-white/40 mb-5 line-clamp-2 h-[30px] md:h-[34px] font-light leading-relaxed tracking-wide">${item.desc}</p>
+                        <div class="w-full h-[1px] bg-white/5 mb-4 group-hover:bg-accent/30 transition-colors duration-500"></div>
+                        <span class="text-accent font-medium text-[11px] md:text-sm tracking-[0.2em]">${formatRp(item.price)}</span>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+            lucide.createIcons();
+            
+            // Reattach custom cursor listeners to new items
+            if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                const interactiveElements = document.querySelectorAll('.menu-item');
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover-effect'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover-effect'));
+                });
+            }
+        }
+
+        function switchTab(category) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-white');
+                btn.classList.add('text-white/30');
+            });
+            const activeBtn = document.getElementById(`tab-${category}`);
+            activeBtn.classList.add('active', 'text-white');
+            activeBtn.classList.remove('text-white/30');
+            
+            // Reset Search on tab switch
+            searchInput.value = '';
+            renderMenu(category);
+        }
+
+        function saveCart() {
+            localStorage.setItem('triversa_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function toggleCartItem(id, name, price, img, element) {
+            const checkIcon = element.querySelector('.check-icon');
+            const existingIndex = cart.findIndex(item => item.id === id);
+            
+            if (existingIndex > -1) {
+                cart.splice(existingIndex, 1);
+                element.classList.remove('selected');
+                checkIcon.classList.replace('opacity-100', 'opacity-0');
+            } else {
+                cart.push({ id, name, price, img, qty: 1 });
+                element.classList.add('selected');
+                checkIcon.classList.replace('opacity-0', 'opacity-100');
+            }
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const count = cart.length;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-total-btn').innerText = formatRp(total);
+            
+            const cartEl = document.getElementById('floating-cart');
+            if (count > 0) {
+                cartEl.classList.remove('hidden');
+            } else {
+                cartEl.classList.add('hidden');
+                closeCheckoutModal();
+            }
+        }
+
+        function openCheckoutModal() {
+            if(cart.length === 0) return;
+            const orderList = document.getElementById('order-list');
+            orderList.innerHTML = '';
+            
+            cart.forEach((item, index) => {
+                orderList.innerHTML += `
+                    <div class="flex justify-between items-center py-4 border-b border-white/5 group">
+                        <div class="flex items-center space-x-5">
+                            <img src="${item.img}" class="w-16 h-16 object-cover rounded-sm border border-white/5 filter grayscale-[20%] group-hover:grayscale-0 transition-all">
+                            <div>
+                                <h5 class="text-[13px] font-bold text-white font-serif tracking-widest mb-1">${item.name}</h5>
+                                <p class="text-[10px] text-accent tracking-[0.2em] font-light">${formatRp(item.price)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 border border-white/10 rounded-full px-3 py-1 bg-[#0a0705]">
+                            <button onclick="changeQty(${index}, -1)" class="w-6 h-6 flex items-center justify-center text-white/50 hover:text-white transition-colors">-</button>
+                            <span class="text-[11px] font-light w-4 text-center text-white">${item.qty}</span>
+                            <button onclick="changeQty(${index}, 1)" class="w-6 h-6 flex items-center justify-center text-white/50 hover:text-white transition-colors">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('modal-total-price').innerText = formatRp(cart.reduce((s, i) => s + (i.price * i.qty), 0));
+            
+            const modal = document.getElementById('checkout-modal');
+            const box = document.getElementById('checkout-box');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.replace('opacity-0', 'opacity-100');
+                box.classList.replace('scale-95', 'scale-100');
+            }, 10);
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            const box = document.getElementById('checkout-box');
+            modal.classList.replace('opacity-100', 'opacity-0');
+            box.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 700);
+        }
+
+        function changeQty(index, delta) {
+            if (cart[index].qty + delta > 0) {
+                cart[index].qty += delta;
+            } else {
+                cart.splice(index, 1);
+                const activeTab = document.querySelector('.tab-btn.active').id.replace('tab-', '');
+                const keyword = searchInput.value.toLowerCase();
+                renderMenu(activeTab, keyword);
+            }
+            saveCart();
+            if(cart.length > 0) openCheckoutModal();
+        }
+
+        // Luxurious Submit Order Simulation
+        function submitOrder() {
+            const name = document.getElementById('order-name').value;
+            if(!name) { 
+                document.getElementById('order-name').classList.add('border-red-500');
+                return; 
+            }
+            document.getElementById('order-name').classList.remove('border-red-500');
+            
+            const btn = document.getElementById('submit-btn');
+            const originalText = btn.innerHTML;
+            
+            // Simulating Secure Payment Loading
+            btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 mr-3 animate-spin stroke-[1.5]"></i> Mengotorisasi...`;
+            lucide.createIcons();
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Success Logic
+                closeCheckoutModal();
+                
+                // Show Cinematic Success Alert
+                const progressBar = document.getElementById('success-alert');
+                const msgBox = document.getElementById('success-message');
+                
+                progressBar.classList.remove('hidden');
+                setTimeout(() => {
+                    progressBar.classList.replace('-translate-x-full', 'translate-x-0');
+                    msgBox.classList.replace('opacity-0', 'opacity-100');
+                }, 50);
+                
+                // Reset Cart & Clear LocalStorage
+                cart = [];
+                saveCart();
+                const activeTab = document.querySelector('.tab-btn.active').id.replace('tab-', '');
+                renderMenu(activeTab);
+
+                // Restore Button
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+                // Hide Alert after 3 seconds
+                setTimeout(() => {
+                    msgBox.classList.replace('opacity-100', 'opacity-0');
+                    setTimeout(() => {
+                        progressBar.classList.add('hidden');
+                        progressBar.classList.replace('translate-x-0', '-translate-x-full');
+                    }, 1000);
+                }, 3000);
+
+            }, 2000); // 2 seconds fake processing time
+        }
+
+        // Initialize UI on load
+        switchTab('coffee');
+        updateCartUI(); // Restore cart UI from localStorage
+    </script>
+</body>
+</html>
